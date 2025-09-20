@@ -21,17 +21,18 @@ return {
         },
       },
     })
-    require("mason-lspconfig").setup({
+
+    local mason_lspconfig = require("mason-lspconfig")
+    mason_lspconfig.setup({
       ensure_installed = vim.tbl_keys(require("plugins.lsp.servers")),
     })
+
     require("lspconfig.ui.windows").default_options.border = "single"
 
     require("neodev").setup()
 
     local capabilities = vim.lsp.protocol.make_client_capabilities()
     capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
-
-    local mason_lspconfig = require("mason-lspconfig")
 
     mason_lspconfig.setup_handlers({
       function(server_name)
@@ -60,7 +61,7 @@ return {
       },
     })
 
-    local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
+    local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
     for type, icon in pairs(signs) do
       local hl = "DiagnosticSign" .. type
       vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
