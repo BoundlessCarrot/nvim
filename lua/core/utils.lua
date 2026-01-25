@@ -91,4 +91,10 @@ M.copyFilePathAndLineNumber = function()
     end
 end
 
+-- Folding expression: Use Treesitter folding (LSP folding handled separately if needed)
+M.foldexpr = function()
+    -- Use Treesitter folding expression (Vim function with # in name)
+    return vim.fn["nvim_treesitter#foldexpr"]()
+end
+
 return M

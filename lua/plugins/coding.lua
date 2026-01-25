@@ -112,6 +112,10 @@ return {
           "zig",
         },
         auto_install = true,
+        -- Enable Treesitter folding
+        fold = {
+          enable = true,
+        },
       })
       -- Enable treesitter-based highlighting and indentation
       vim.api.nvim_create_autocmd("FileType", {

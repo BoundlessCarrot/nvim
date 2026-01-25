@@ -5,14 +5,12 @@ return {
     opts = {
       update_interval = 1000,
       set_dark_mode = function()
-        -- vim.cmd([[colorscheme flexoki-dark]])
-        require("yukinord").setup({ style = "dark" })
-        vim.cmd([[colorscheme yukinord]])
+        vim.g.gruvbox_material_background = "hard"
+        vim.cmd([[colorscheme gruvbox-material]])
       end,
       set_light_mode = function()
-        -- vim.cmd([[colorscheme flexoki-light]])
-        require("yukinord").setup({ style = "light" })
-        vim.cmd([[colorscheme yukinord]])
+        vim.g.gruvbox_material_background = "soft"
+        vim.cmd([[colorscheme gruvbox-material]])
       end,
     },
   },
@@ -46,6 +44,7 @@ return {
       vim.g.gruvbox_material_float_style = "bright"
       vim.g.gruvbox_material_statusline_style = "mix"
       vim.g.gruvbox_material_cursor = "auto"
+      vim.cmd("colorscheme gruvbox-material")
     end,
   },
 

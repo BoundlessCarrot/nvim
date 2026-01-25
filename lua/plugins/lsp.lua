@@ -53,6 +53,9 @@ return {
                     setup_keymaps(bufnr)
                     vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
 
+                    -- LSP folding is handled automatically via the foldexpr in options.lua
+                    -- The foldexpr checks for LSP folding support and uses it when available
+
                     -- Inlay hints disabled by default (toggle with <leader>lh)
 
                     -- Document highlight on cursor hold

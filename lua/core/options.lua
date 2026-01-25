@@ -35,19 +35,21 @@ vim.opt.autoread = true -- Automatically reload files changed outside of Neovim
 -- ============================================================================
 vim.opt.termguicolors = true -- Enable 24-bit RGB colors in the terminal
 vim.opt.number = true -- Show absolute line numbers
-vim.opt.relativenumber = true -- Show relative line numbers (hybrid with number=true)
-vim.opt.numberwidth = 4 -- Minimum width of number column
-vim.opt.signcolumn = "yes:1" -- Always show sign column with width of 1
-vim.opt.cursorline = false -- Don't highlight the current line
-vim.opt.wrap = false -- Don't wrap long lines
-vim.opt.breakindent = true -- Wrapped lines preserve indentation
-vim.opt.showmode = false -- Don't show mode in command line (shown in statusline)
-vim.opt.showcmd = false -- Don't show partial command in command line
-vim.opt.ruler = true -- Show cursor position in command line
-vim.opt.showtabline = 0 -- Never show the tab line
-vim.opt.cmdheight = 1 -- Height of command line area
-vim.opt.pumheight = 10 -- Maximum height of popup menu
-vim.opt.fillchars = { eob = " " } -- Hide ~ characters on empty lines
+vim.opt.relativenumber = false -- Set relative numbered lines
+vim.opt.numberwidth = 4 -- Set number column width to 2 {default 4}
+vim.opt.signcolumn = "yes" -- Always show the sign column, otherwise it would shift the text each time
+vim.opt.cursorline = false -- Highlight the current line
+vim.opt.wrap = true -- Display lines as one long line
+vim.opt.breakindent = true -- Wrap lines with indent
+vim.opt.showmode = false -- We don't need to see things like -- INSERT -- anymore
+vim.opt.showcmd = false -- Don't show the command in the last line
+vim.opt.ruler = false -- Don't show the ruler
+vim.opt.showtabline = 1 -- Always show tabs
+vim.opt.cmdheight = 1 -- More space in the neovim command line for displaying messages
+vim.opt.pumheight = 10 -- Pop up menu height
+vim.opt.fillchars = { eob = " " } -- Change the character at the end of buffer
+vim.opt.scrolloff = 8 -- Makes sure there are always eight lines of context
+vim.opt.sidescrolloff = 8 -- Makes sure there are always eight lines of context
 vim.o.winborder = "rounded" -- Use rounded borders for floating windows
 
 -- ============================================================================
@@ -62,8 +64,8 @@ vim.opt.smartcase = true -- Override ignorecase if pattern contains uppercase
 -- Indentation
 -- ============================================================================
 vim.opt.expandtab = true -- Convert tabs to spaces
-vim.opt.shiftwidth = 2 -- Number of spaces for each indentation level
-vim.opt.smartindent = true -- Auto-indent new lines based on syntax
+vim.opt.shiftwidth = 4 -- The number of spaces inserted for each indentation
+vim.opt.smartindent = true -- Make indenting smarter again
 
 -- ============================================================================
 -- Splits
@@ -82,14 +84,35 @@ vim.opt.swapfile = false -- Don't create swap files
 -- ============================================================================
 -- Completion
 -- ============================================================================
-vim.opt.completeopt = { "menu", "menuone", "noselect" } -- Completion menu options
-vim.opt.conceallevel = 0 -- Show all text normally (no concealment)
+vim.opt.completeopt = { "menuone", "noselect" } -- Mostly just for cmp
+vim.opt.conceallevel = 0 -- So that `` is visible in markdown files
+
+-- ============================================================================
+-- Folding
+-- ============================================================================
+vim.opt.foldmethod = "expr" -- Use expression-based folding (Treesitter/LSP)
+-- Custom foldexpr that tries LSP first, then falls back to Treesitter
+vim.opt.foldexpr = "v:lua.require('core.utils').foldexpr()"
+vim.opt.foldenable = true -- Enable folding
+vim.opt.foldlevel = 99 -- Start with all folds open (0 = all closed, 99 = all open)
+vim.opt.foldnestmax = 3 -- Maximum fold nesting level
+vim.opt.foldminlines = 1 -- Minimum lines to fold (fold single-line blocks)
 
 -- ============================================================================
 -- Other
 -- ============================================================================
-vim.opt.title = true -- Set window title to filename
-vim.opt.guifont = "monospace:h17" -- Font for GUI Neovim (e.g., Neovide)
+vim.opt.title = true -- Set the title of window to the value of the titlestring
+vim.opt.guifont = "monospace:h17" -- The font used in graphical neovim applications
+
+-- ============================================================================
+-- Diagnostics
+-- ============================================================================
+vim.diagnostic.config({ virtual_text = true })
+
+-- ============================================================================
+-- Spell
+-- ============================================================================
+vim.g.spellfile_URL = "https://ftp.nluug.nl/vim/runtime/spell/"
 
 -- ============================================================================
 -- Filetype Detection
