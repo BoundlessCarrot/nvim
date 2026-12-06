@@ -5,6 +5,9 @@ return {
     version = "*",
     event = { "InsertEnter", "CmdlineEnter" },
     opts = {
+      -- "enter" preset: <CR> accepts the selected item, <C-n>/<C-p> or arrows move,
+      -- <Tab>/<S-Tab> jump through snippet placeholders.
+      keymap = { preset = "enter" },
       appearance = { nerd_font_variant = "normal" },
       signature = { enabled = true },
       sources = {
