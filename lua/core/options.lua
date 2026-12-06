@@ -91,8 +91,7 @@ vim.opt.conceallevel = 0 -- So that `` is visible in markdown files
 -- Folding
 -- ============================================================================
 vim.opt.foldmethod = "expr" -- Use expression-based folding (Treesitter/LSP)
--- Custom foldexpr that tries LSP first, then falls back to Treesitter
-vim.opt.foldexpr = "v:lua.require('core.utils').foldexpr()"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Treesitter folding
 vim.opt.foldenable = true -- Enable folding
 vim.opt.foldlevel = 99 -- Start with all folds open (0 = all closed, 99 = all open)
 vim.opt.foldnestmax = 3 -- Maximum fold nesting level
@@ -103,11 +102,6 @@ vim.opt.foldminlines = 1 -- Minimum lines to fold (fold single-line blocks)
 -- ============================================================================
 vim.opt.title = true -- Set the title of window to the value of the titlestring
 vim.opt.guifont = "monospace:h17" -- The font used in graphical neovim applications
-
--- ============================================================================
--- Diagnostics
--- ============================================================================
-vim.diagnostic.config({ virtual_text = true })
 
 -- ============================================================================
 -- Spell

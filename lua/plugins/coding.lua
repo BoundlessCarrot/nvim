@@ -1,161 +1,71 @@
--- Coding: Completion, treesitter, and dev tools
+-- Coding: completion, treesitter, lua dev
 return {
-  -- ════════════════════════════════════════════════════════════════════════════
-  -- Completion (blink.cmp)
-  -- ════════════════════════════════════════════════════════════════════════════
   {
     "saghen/blink.cmp",
     version = "*",
-    config = function()
-      require("blink.cmp").setup({
-        snippets = { preset = "default" },
-        signature = { enabled = true },
-        appearance = {
-          use_nvim_cmp_as_default = false,
-          nerd_font_variant = "normal",
+    event = { "InsertEnter", "CmdlineEnter" },
+    opts = {
+      appearance = { nerd_font_variant = "normal" },
+      signature = { enabled = true },
+      sources = {
+        default = { "lazydev", "lsp", "path", "buffer", "snippets" },
+        providers = {
+          lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
         },
-        sources = {
-          default = { "lazydev", "lsp", "path", "buffer", "snippets" },
-          providers = {
-            lazydev = {
-              name = "LazyDev",
-              module = "lazydev.integrations.blink",
-              score_offset = 100,
-            },
-            cmdline = {
-              min_keyword_length = 2,
-            },
+      },
+      cmdline = { enabled = false },
+      completion = {
+        menu = {
+          border = "rounded",
+          scrollbar = false,
+          draw = {
+            columns = { { "kind_icon" }, { "label", "label_description", gap = 1 }, { "kind" }, { "source_name" } },
           },
         },
-        keymap = {
-          ["<C-f>"] = {},
+        documentation = {
+          auto_show = true,
+          auto_show_delay_ms = 500,
+          window = { border = "rounded", scrollbar = false },
         },
-        cmdline = {
-          enabled = false,
-          completion = { menu = { auto_show = true } },
-          keymap = {
-            ["<CR>"] = { "accept_and_enter", "fallback" },
-          },
-        },
-        completion = {
-          menu = {
-            border = "rounded",
-            scrolloff = 1,
-            scrollbar = false,
-            draw = {
-              padding = 1,
-              gap = 1,
-              columns = {
-                { "kind_icon" },
-                { "label", "label_description", gap = 1 },
-                { "kind" },
-                { "source_name" },
-              },
-            },
-          },
-          documentation = {
-            window = {
-              border = "rounded",
-              scrollbar = false,
-              winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,EndOfBuffer:BlinkCmpDoc",
-            },
-            auto_show = true,
-            auto_show_delay_ms = 500,
-          },
-        },
-      })
-    end,
+      },
+    },
   },
 
-  -- ════════════════════════════════════════════════════════════════════════════
-  -- Treesitter
-  -- ════════════════════════════════════════════════════════════════════════════
+  -- nvim-treesitter `main` branch (the old `master` branch doesn't support Neovim 0.12).
+  -- Parsers are compiled with the tree-sitter CLI (installed in ~/.cargo/bin).
   {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
+    branch = "main",
     lazy = false,
+    build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter").setup({
-        ensure_installed = {
-          "bash",
-          "c",
-          "css",
-          "go",
-          "gomod",
-          "gosum",
-          "gowork",
-          "html",
-          "javascript",
-          "json",
-          "latex",
-          "lua",
-          "luadoc",
-          "luap",
-          "markdown",
-          "markdown_inline",
-          "php",
-          "proto",
-          "python",
-          "query",
-          "regex",
-          "rust",
-          "scss",
-          "svelte",
-          "swift",
-          "terraform",
-          "tsx",
-          "typescript",
-          "vim",
-          "vimdoc",
-          "vue",
-          "yaml",
-          "zig",
-        },
-        auto_install = true,
-        -- Enable Treesitter folding
-        fold = {
-          enable = true,
-        },
+      require("nvim-treesitter").install({
+        -- your languages
+        "python", "go", "gomod", "gosum", "gowork", "zig", "ocaml", "ocaml_interface",
+        "markdown", "markdown_inline",
+        -- config / tooling
+        "bash", "c", "diff", "gitcommit", "git_rebase", "json", "lua", "luadoc", "query",
+        "regex", "toml", "vim", "vimdoc", "yaml",
       })
-      -- Enable treesitter-based highlighting and indentation
       vim.api.nvim_create_autocmd("FileType", {
-        callback = function()
-          pcall(vim.treesitter.start)
+        group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+        callback = function(ev)
+          if pcall(vim.treesitter.start, ev.buf) then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end,
       })
-      vim.opt.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end,
   },
 
-  -- ════════════════════════════════════════════════════════════════════════════
-  -- Lua development
-  -- ════════════════════════════════════════════════════════════════════════════
   {
     "folke/lazydev.nvim",
     ft = "lua",
     opts = {
       library = {
         { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        { path = "snacks.nvim", words = { "Snacks" } },
       },
     },
   },
-
-  -- ════════════════════════════════════════════════════════════════════════════
-  -- Autotags for HTML/JSX
-  -- ════════════════════════════════════════════════════════════════════════════
-  {
-    "windwp/nvim-ts-autotag",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {},
-  },
-
-  -- ════════════════════════════════════════════════════════════════════════════
-  -- Comments
-  -- ════════════════════════════════════════════════════════════════════════════
-  {
-    "numToStr/Comment.nvim",
-    opts = {},
-    lazy = false,
-  },
-  { "joosepalviste/nvim-ts-context-commentstring", lazy = true },
 }

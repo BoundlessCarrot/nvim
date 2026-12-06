@@ -60,19 +60,14 @@ api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 api.nvim_create_autocmd("FileType", {
     group = api.nvim_create_augroup("close_with_q", { clear = true }),
     pattern = {
-        "PlenaryTestPopup",
         "help",
+        "grug-far",
         "lspinfo",
         "man",
         "notify",
         "qf",
-        "spectre_panel",
         "startuptime",
-        "tsplayground",
-        "neotest-output",
         "checkhealth",
-        "neotest-summary",
-        "neotest-output-panel",
     },
     callback = function(event)
         vim.bo[event.buf].buflisted = false
@@ -84,15 +79,6 @@ api.nvim_create_autocmd("FileType", {
 api.nvim_create_autocmd("VimResized", {
     callback = function()
         vim.cmd("wincmd =")
-    end,
-})
-
--- Fix terraform and hcl comment string
-api.nvim_create_autocmd("FileType", {
-    group = api.nvim_create_augroup("FixTerraformCommentString", { clear = true }),
-    pattern = { "terraform", "hcl" },
-    callback = function(ev)
-        vim.bo[ev.buf].commentstring = "# %s"
     end,
 })
 

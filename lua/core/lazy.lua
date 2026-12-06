@@ -12,24 +12,19 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Bootstrap tree-sitter-cli if cargo is available
-if vim.fn.executable("tree-sitter") == 0 and vim.fn.executable("cargo") == 1 then
-  vim.notify("Installing tree-sitter-cli via cargo...", vim.log.levels.INFO)
-  vim.fn.jobstart({ "cargo", "install", "--locked", "tree-sitter-cli" }, {
-    on_exit = function(_, code)
-      if code == 0 then
-        vim.notify("tree-sitter-cli installed successfully!", vim.log.levels.INFO)
-      else
-        vim.notify("Failed to install tree-sitter-cli", vim.log.levels.WARN)
-      end
-    end,
-  })
+-- Make user-installed toolchains visible to Neovim even when it isn't started
+-- from a login shell (tree-sitter CLI from cargo, ocaml-lsp from opam).
+for _, dir in ipairs({ "~/.cargo/bin", "~/.opam/default/bin" }) do
+  dir = vim.fn.expand(dir)
+  if vim.uv.fs_stat(dir) and not vim.env.PATH:find(dir, 1, true) then
+    vim.env.PATH = dir .. ":" .. vim.env.PATH
+  end
 end
 
 require("lazy").setup({ import = "plugins" }, {
   install = {
     missing = true,
-    colorscheme = { "habamax" }
+    colorscheme = { "gruvbox-material", "habamax" },
   },
   checker = {
     enabled = true,
@@ -38,9 +33,6 @@ require("lazy").setup({ import = "plugins" }, {
   change_detection = {
     enabled = true,
     notify = false,
-  },
-  ui = {
-    -- border = "rounded"
   },
   performance = {
     rtp = {
