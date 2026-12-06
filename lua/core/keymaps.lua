@@ -73,8 +73,16 @@ vim.keymap.set("v", "p", '"_dP', { desc = "Paste (no yank)" })
 -- Yank block
 vim.keymap.set("n", "YY", "va{Vy", { desc = "Yank Block {}" })
 
+-- Yank all
+vim.keymap.set("n", "ya", ":%y+<CR>", { noremap = true, silent = false, desc = "Yank all" })
+
 -- Split line (opposite of J)
-vim.keymap.set("n", "X", ":keeppatterns substitute/\\s*\\%#\\s*/\\r/e <bar> normal! ==^<cr>", { desc = "Split Line", silent = true })
+vim.keymap.set(
+  "n",
+  "X",
+  ":keeppatterns substitute/\\s*\\%#\\s*/\\r/e <bar> normal! ==^<cr>",
+  { desc = "Split Line", silent = true }
+)
 
 -- Select all
 vim.keymap.set("n", "<C-a>", "ggVG", { desc = "Select All" })
